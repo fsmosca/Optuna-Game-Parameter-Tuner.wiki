@@ -35,7 +35,15 @@ suggested param: {'PawnValueEn': 112, 'BishopValueOp': 315, 'BishopValueEn': 351
 best param: {'PawnValueEn': 108, 'BishopValueOp': 333, 'BishopValueEn': 318, 'RookValueEn': 520, 'QueenValueOp': 1015}
 best value: 0.503171875
 
-..
+...
+
+[I 2020-09-11 20:15:55,694] Trial 49 finished with value: 0.438 and parameters: {'PawnValueEn': 114, 'BishopValueOp': 348, 'BishopValueEn': 306, 'RookValueEn': 550, 'QueenValueOp': 1035}. Best is trial 47 with value: 0.5173437499999999.
+
+best param: {'BishopValueEn': 306, 'BishopValueOp': 357, 'PawnValueEn': 114, 'QueenValueOp': 1040, 'RookValueEn': 550}
+best value: 0.5173437499999999
+best trial number: 47
+
+...
 ```
 
 ## Plot after 10 trials
@@ -50,3 +58,10 @@ best value: 0.503171875
 ![Contour](https://i.imgur.com/OphtEu6.png)
 
 ***
+
+## Plot after 50 trials
+![Importance50](https://i.imgur.com/UVLD832.png)
+
+***
+
+![Contour50](https://i.imgur.com/F0bog7s.png)
