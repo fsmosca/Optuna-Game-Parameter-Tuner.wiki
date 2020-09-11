@@ -44,9 +44,29 @@ best value: 0.5173437499999999
 best trial number: 47
 
 ...
+
+[I 2020-09-12 05:20:00,596] Trial 250 finished with value: 0.5 and parameters: {'PawnValueEn': 110, 'BishopValueOp': 342, 'BishopValueEn': 348, 'RookValueEn': 490, 'QueenValueOp': 990}. Best is trial 249 with value: 0.5877812499999995.
+
+best param: {'BishopValueEn': 348, 'BishopValueOp': 342, 'PawnValueEn': 108, 'QueenValueOp': 990, 'RookValueEn': 490}
+best value: 0.5877812499999995
+best trial number: 249
+
+...
 ```
 
-## Plot after 10 trials
+## Game test
+The best parameters after 250 trials are used by deuterium_optuna_250_trials. It won against the default after 100 games at time control of 5s base time + 100ms inc/move.
+
+```
+Score of deuterium_optuna_250_trials vs deuterium_default: 34 - 19 - 47  [0.575] 100
+...      deuterium_optuna_250_trials playing White: 22 - 6 - 22  [0.660] 50
+...      deuterium_optuna_250_trials playing Black: 12 - 13 - 25  [0.490] 50
+...      White vs Black: 35 - 18 - 47  [0.585] 100
+Elo difference: 52.5 +/- 49.9, LOS: 98.0 %, DrawRatio: 47.0 %
+Finished match
+```
+
+## Plots after 10 trials
 ![Importance](https://i.imgur.com/ca1BIqg.png)
 
 ***
@@ -59,7 +79,7 @@ best trial number: 47
 
 ***
 
-## Plot after 50 trials
+## Plots after 50 trials
 ![Importance50](https://i.imgur.com/UVLD832.png)
 
 ***
@@ -69,3 +89,30 @@ best trial number: 47
 ***
 
 ![Contour50_1](https://i.imgur.com/x75Umn3.png)
+
+***
+
+## Plots after 250 trials
+
+![opt_hist_250](https://i.imgur.com/DhwEFR3.png)
+
+***
+
+![importance_250](https://i.imgur.com/2lhLw9Y.png)
+
+***
+
+![slice_250](https://i.imgur.com/wM2C3Aa.png)
+
+***
+
+![coordinate_250](https://i.imgur.com/8DsiX51.png)
+
+***
+
+![contour_250](https://i.imgur.com/gocnqXx.png)
+
+***
+
+![contour1_250](https://i.imgur.com/oEIFok9.png)
+
