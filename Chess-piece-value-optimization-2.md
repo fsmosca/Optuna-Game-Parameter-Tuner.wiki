@@ -37,3 +37,16 @@ best value: 0.503171875
 
 ..
 ```
+
+## Plot after 10 trials
+![Importance](https://i.imgur.com/ca1BIqg.png)
+
+***
+
+![Coordinate](https://i.imgur.com/zr1O5fR.png)
+
+***
+
+![Contour](https://i.imgur.com/OphtEu6.png)
+
+***
