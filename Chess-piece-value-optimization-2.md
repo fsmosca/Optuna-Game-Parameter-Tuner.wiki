@@ -1,6 +1,6 @@
 ## Description
 Parameters to be optimized:
-```
+```python
 PawnValueEn', {'default': 92, 'min': 84, 'max': 120, 'step': 2},  
 BishopValueOp', {'default': 350, 'min': 300, 'max': 360, 'step': 3},
 BishopValueEn', {'default': 350, 'min': 300, 'max': 360, 'step': 3},
@@ -15,7 +15,7 @@ python tuner.py --engine ./engines/deuterium/deuterium.exe --opening-file ./star
 ```
 
 ## Tuning
-```
+```python
 trials: 1000, games_per_trial: 32
 input param: OrderedDict([('PawnValueEn', {'default': 92, 'min': 84, 'max': 120, 'step': 2}), ('BishopValueOp', {'default': 350, 'min': 300, 'max': 360, 'step': 3}), ('BishopValueEn', {'default': 350, 'min': 300, 'max': 360, 'step': 3}), ('RookValueEn', {'default': 525, 'min': 490, 'max': 550, 'step': 5}), ('QueenValueOp', {'default': 985, 'min': 975, 'max': 1050, 'step': 5})])
 
