@@ -1,0 +1,39 @@
+## Description
+Parameters to be optimized:
+```
+PawnValueEn', {'default': 92, 'min': 84, 'max': 120, 'step': 2},  
+BishopValueOp', {'default': 350, 'min': 300, 'max': 360, 'step': 3},
+BishopValueEn', {'default': 350, 'min': 300, 'max': 360, 'step': 3},
+RookValueEn', {'default': 525, 'min': 490, 'max': 550, 'step': 5},
+QueenValueOp', {'default': 985, 'min': 975, 'max': 1050, 'step': 5}
+```
+The default values are Deuterium's default and considered to be the best. The base engine will start from these values and the test engine will take the suggested values from optuna optimizer.
+
+## Command line
+```
+python tuner.py --engine ./engines/deuterium/deuterium.exe --opening-file ./start_opening/ogpt_chess_startpos.epd --concurrency 6 --games-per-trial 32 --base-time-sec 2 --inc-time-sec 0.10 --trials 1000 --study-name piece_value2
+```
+
+## Tuning
+```
+trials: 1000, games_per_trial: 32
+input param: OrderedDict([('PawnValueEn', {'default': 92, 'min': 84, 'max': 120, 'step': 2}), ('BishopValueOp', {'default': 350, 'min': 300, 'max': 360, 'step': 3}), ('BishopValueEn', {'default': 350, 'min': 300, 'max': 360, 'step': 3}), ('RookValueEn', {'default': 525, 'min': 490, 'max': 550, 'step': 5}), ('QueenValueOp', {'default': 985, 'min': 975, 'max': 1050, 'step': 5})])
+
+[I 2020-09-11 18:58:13,590] A new study created in RDB with name: piece_value2
+Warning, best param from previous trial is not found!, use an init param based from input param.
+init best param: {'PawnValueEn': 92, 'BishopValueOp': 350, 'BishopValueEn': 350, 'RookValueEn': 525, 'QueenValueOp': 985}
+Warning, init value is not found!, use init best value 0.5.
+init best value: 0.5
+
+starting trial: 0 ...
+suggested param: {'PawnValueEn': 108, 'BishopValueOp': 333, 'BishopValueEn': 318, 'RookValueEn': 520, 'QueenValueOp': 1015}
+init param: {'PawnValueEn': 92, 'BishopValueOp': 350, 'BishopValueEn': 350, 'RookValueEn': 525, 'QueenValueOp': 985}
+init value: 0.5
+[I 2020-09-11 18:59:40,201] Trial 0 finished with value: 0.503171875 and parameters: {'PawnValueEn': 108, 'BishopValueOp': 333, 'BishopValueEn': 318, 'RookValueEn': 520, 'QueenValueOp': 1015}. Best is trial 0 with value: 0.503171875.
+starting trial: 1 ...
+suggested param: {'PawnValueEn': 112, 'BishopValueOp': 315, 'BishopValueEn': 351, 'RookValueEn': 545, 'QueenValueOp': 1000}
+best param: {'PawnValueEn': 108, 'BishopValueOp': 333, 'BishopValueEn': 318, 'RookValueEn': 520, 'QueenValueOp': 1015}
+best value: 0.503171875
+
+..
+```
