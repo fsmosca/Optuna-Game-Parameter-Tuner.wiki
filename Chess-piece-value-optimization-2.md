@@ -110,9 +110,5 @@ Finished match
 
 ***
 
-![contour_250](https://i.imgur.com/gocnqXx.png)
-
-***
-
-![contour1_250](https://i.imgur.com/oEIFok9.png)
+![contour_250](https://i.imgur.com/KS8apOe.png)
 
