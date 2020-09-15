@@ -8,7 +8,6 @@ RookValueEn', {'default': 525, 'min': 490, 'max': 550, 'step': 5},
 QueenValueOp', {'default': 985, 'min': 975, 'max': 1050, 'step': 5}
 ```
 The default values are Deuterium's default and considered to be the best. The base engine will start from these values and the test engine will take the suggested values from optuna optimizer.
-The differences with optimization 2 are the time control which 10s+100ms and the number of games per trial which is 24 only.
 
 ## Command line
 ```
