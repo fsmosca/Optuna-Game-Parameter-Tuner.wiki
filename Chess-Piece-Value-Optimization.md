@@ -1,11 +1,11 @@
 ## Description
 Parameters to be optimized:
-```python
-PawnValueEn', {'default': 92, 'min': 84, 'max': 120, 'step': 2},  
-BishopValueOp', {'default': 350, 'min': 300, 'max': 360, 'step': 3},
-BishopValueEn', {'default': 350, 'min': 300, 'max': 360, 'step': 3},
-RookValueEn', {'default': 525, 'min': 490, 'max': 550, 'step': 5},
-QueenValueOp', {'default': 985, 'min': 975, 'max': 1050, 'step': 5}
+```
+'PawnValueEn', {'default': 92, 'min': 84, 'max': 120, 'step': 2} 
+'BishopValueOp', {'default': 350, 'min': 300, 'max': 360, 'step': 3}
+'BishopValueEn', {'default': 350, 'min': 300, 'max': 360, 'step': 3}
+'RookValueEn', {'default': 525, 'min': 490, 'max': 550, 'step': 5}
+'QueenValueOp', {'default': 985, 'min': 975, 'max': 1050, 'step': 5}
 ```
 The default values are Deuterium's default and considered to be the best. The base engine will start from these values and the test engine will take the suggested values from optuna optimizer.
 
