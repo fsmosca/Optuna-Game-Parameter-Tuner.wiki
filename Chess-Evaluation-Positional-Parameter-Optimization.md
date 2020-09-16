@@ -7,7 +7,7 @@ Parameters to be optimized:
 ```
 The default values are Deuterium's default and considered to be the best. The base engine will start from these values and the test engine will take the suggested values from optuna optimizer. Tuning these parameters are tricky.  
 * First they are very sensitive to time control (unlike piece value parameters). That is why I use tc=20s+100ms in tuning slightly above my game verification tc of 15s+100ms. The tuning time control of 20s+100ms in each game takes time.  
-* Second in order for best parameter values to be considered the best and replace the old best, it has to defeat the old best by more than 0.55 or 55% score. Normally this is only 0.5 or 50%.
+* Second in order for parameter values to be considered the best and replace the old best, it has to defeat the old best by more than 0.55 or 55% score. Normally this is only 0.5 or 50%.
 
 ## Command line
 ```
