@@ -56,7 +56,15 @@ best trial number: 188
 ```
 
 ## Game test
-The best parameters after 201 trials are used by deuterium_positional_study_201_trials. It won against the default after 1000 games at tc=15s+100ms.
+The best parameters 
+```
+best param: {'KingAttackWeight': 135, 'MobilityWeight': 71, 'PassedPawnWeightOp': 105}
+```
+after 201 trials are used by deuterium_positional_study_201_trials. It won against the default
+```
+init best param: {'KingAttackWeight': 100, 'MobilityWeight': 100, 'PassedPawnWeightOp': 100}
+```
+after 1000 games at tc=15s+100ms.
 
 ```
 Score of deuterium_positional_study_201_trials vs deuterium_default: 250 - 203 - 547  [0.523] 1000
