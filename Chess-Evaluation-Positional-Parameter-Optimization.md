@@ -11,7 +11,7 @@ The default values are Deuterium's default and considered to be the best. The ba
 
 ## Command line
 ```
-python tuner2.py --engine ./engines/deuterium/deuterium.exe --opening-file ./start_opening/ogpt_chess_startpos.epd --concurrency 6 --games-per-trial 24 --base-time-sec 20 --inc-time-sec 0.10 --trials 1000 --study-name study_positional_1 --initial-best-value 0.55
+python tuner.py --engine ./engines/deuterium/deuterium.exe --opening-file ./start_opening/ogpt_chess_startpos.epd --concurrency 6 --games-per-trial 24 --base-time-sec 20 --inc-time-sec 0.10 --trials 1000 --study-name study_positional_1 --initial-best-value 0.55
 ```
 
 ## Tuning
