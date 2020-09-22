@@ -1,1 +1,1 @@
-Welcome to the Optuna-Game-Parameter-Tuner wiki!
+Welcome to the Optuna Game Parameter Tuner wiki!
