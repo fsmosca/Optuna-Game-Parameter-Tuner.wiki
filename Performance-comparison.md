@@ -374,5 +374,3 @@ study | sampler | model | acq_func | explore/exploit | Elo @trials=100 | Elo @tr
 * scikit-optimize or skopt
   * [Optimizer](https://scikit-optimize.github.io/stable/modules/generated/skopt.Optimizer.html#skopt.Optimizer)
   * [Exploration and Exploitation](https://scikit-optimize.github.io/stable/auto_examples/exploration-vs-exploitation.html#sphx-glr-auto-examples-exploration-vs-exploitation-py)
-  * [GBRT](https://scikit-optimize.github.io/stable/modules/generated/skopt.gbrt_minimize.html#skopt.gbrt_minimize)
-  * [ET](https://scikit-optimize.github.io/stable/_modules/skopt/optimizer/forest.html#forest_minimize)
