@@ -1,4 +1,5 @@
 ## Performance comparison
+Performance comparison among different surrogate models, acquisition functions and explore/exploit factors. See [summary](#3-summary).
 
 ### 1. Study
 ```
