@@ -35,7 +35,9 @@ study best trial number: 94
 ```
 
 ##### Plot
-Every dot is a 500 game match of [stockfish](https://github.com/joergoster/Stockfish/releases/tag/v1) at depth 6. The objective value is the match result between the param suggested by optimizer and the default param. Result is from the point of view of the optimizer param.
+Every dot is a 500-game match of [stockfish](https://github.com/joergoster/Stockfish/releases/tag/v1) at depth 6. The objective value is the match result between the param suggested by optimizer and the default param. Result is from the point of view of the optimizer param.
+
+The dark dots (darker means higher trial number) are more spread out compared to study 2 as this study 1 prefers more exploration (high xi value) while that of study 2 prefers exploitation (low xi value).
 
 ![slice1](https://i.imgur.com/1F7GlXy.png)
 ![hist1](https://i.imgur.com/MVDfR6p.png)
