@@ -1,6 +1,8 @@
 ## Performance comparison
 Performance comparison among different surrogate models, acquisition functions and explore/exploit factors. See [summary](#3-summary).
 
+The tuning is done by matching the `test_engine` vs `base_engine`. The `test_engine` will take the param from the optimizer while the `base_engine` will use the best param. In the beginning the best param is the default param and this is used by the `base_engine`. After the match (500 games at depth 6 in this case), the result is sent to the optimizer. And if the `test_engine` won (greater than 50%) the best param is updated. In the next trial the `base_engine` will use the current best param while the `test_engine` will take new param suggested by the optimizer.
+
 ### 1. Study
 ```
 engine: stockfish
@@ -33,7 +35,10 @@ study best trial number: 94
 ```
 
 ##### Plot
+Every dot is a 500 game match of [stockfish](https://github.com/joergoster/Stockfish/releases/tag/v1) at depth 6. The objective value is the match result between the param suggested by optimizer and the default param. Result is from the point of view of the optimizer param.
+
 ![slice1](https://i.imgur.com/1F7GlXy.png)
+![hist1](https://i.imgur.com/MVDfR6p.png)
 
 #### Study 2, exploit
 `--sampler name=skopt acquisition_function=EI xi=0.0001`
@@ -52,6 +57,7 @@ study best trial number: 97
 
 ##### Plot
 ![slice2](https://i.imgur.com/VvdnpPx.png)
+![hist2](https://i.imgur.com/hFRs84j.png)
 
 #### Study 3, explore
 `--sampler name=skopt acquisition_function=PI xi=10000`
