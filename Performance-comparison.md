@@ -343,7 +343,7 @@ Finished match
 ### 3. Summary
 Elo is from the game match at depth 6 on 10k games.
 
-`study_num best param vs default param`
+`study_num best param vs default param`  
 Default param Elo is set to 0 as reference.
 
 study | sampler | model | acq_func | explore/exploit | Elo @trials=100 | Elo @trials=150 
