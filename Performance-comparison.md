@@ -499,7 +499,7 @@ study | sampler | model | acq_func | explore/exploit | Elo1 | Elo2
 4 | skopt | GP | PI  | xi=0.0001, exploit | [10.9 +/- 6.3](#study-4) | -9.4 +/- 16.1
 5 | skopt | GP | LCB | kappa=10000, explore  | -1.9 | 8.7 +/- 15.9
 6 | skopt | GP | LCB | kappa=0.0001, exploit  | -17.6 | 9.0 +/- 15.8
-7 | skopt | GP | PI  | xi=0.01, default  | +21.2 | -
+7 | skopt | GP | PI  | xi=0.01, default  | +21.2 | -12.9 +/- 16.2
 8 | skopt | GP | LCB  | kappa=1.96, default   | +11.8 | -
 9 | skopt | GP | EI  | xi=0.01, default   | +9.9 | -
 10 | skopt | GP | gp_hedge | -   | -13.1 | -
