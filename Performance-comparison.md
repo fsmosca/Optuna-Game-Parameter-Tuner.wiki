@@ -471,7 +471,7 @@ study | sampler | model | acq_func | explore/exploit | Elo @trials=100 | Elo @tr
 10 | skopt | GP | gp_hedge | -   | -13.1 | -
 11 | optuna | TPE | EI | -   |-7.2| -
 12 | optuna | CmaEs | EI  | -  | +8.3 | -
-13 | skopt | GBRT | PI  | xi=0.01, default  |-4.2| -
+13 | skopt | GBRT | PI  | xi=0.01, loss=quantile  |-4.2| -
 14 | skopt | ET | PI  | xi=0.01, default |-2.7| -
 
 
