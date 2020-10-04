@@ -242,12 +242,14 @@ python tuner.py --engine ./engines/stockfish-modern/stockfish.exe --hash 64 --co
 
 ##### Result
 ```
-
+study best param: {'FutMargin': 190, 'RazorMargin': 494}
+study best value: 0.5138437500000004
+study best trial number: 98
 ```
 
 ##### Plot
-```
-```
+![slice12](https://i.imgur.com/FuHqQ85.png)
+![hist12](https://i.imgur.com/RUfWDAa.png)
 
 #### Study 13
 `--sampler name=skopt acquisition_function=PI base_estimator=GBRT`
