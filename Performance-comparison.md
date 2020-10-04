@@ -213,6 +213,61 @@ study best trial number: 95
 ![slice10](https://i.imgur.com/cWqbsEP.png)
 ![hist10](https://i.imgur.com/El7kgRA.png)
 
+#### Study 11
+`--sampler name=tpe`
+
+##### Command line
+```
+python tuner.py --engine ./engines/stockfish-modern/stockfish.exe --hash 64 --concurrency 6 --opening-file ./start_opening/ogpt_chess_startpos.epd --input-param "{'RazorMargin': {'default':527, 'min':250, 'max':650, 'step':4}, 'FutMargin': {'default':227, 'min':50, 'max':350, 'step':4}}" --plot --base-time-sec 120 --depth 6 --study-name study_11 --pgn-output study_11.pgn --trials 100 --games-per-trial 500 --threshold-pruner result=0.45 --sampler name=tpe
+```
+
+##### Result
+```
+study best param: {'FutMargin': 110, 'RazorMargin': 338}
+study best value: 0.5089843750000003
+study best trial number: 93
+```
+
+##### Plot
+![slice11](https://i.imgur.com/N96oVAx.png)
+![hist11](https://i.imgur.com/S6KL0Wk.png)
+
+#### Study 12
+`--sampler name=cmaes`
+
+##### Command line
+```
+python tuner.py --engine ./engines/stockfish-modern/stockfish.exe --hash 64 --concurrency 6 --opening-file ./start_opening/ogpt_chess_startpos.epd --input-param "{'RazorMargin': {'default':527, 'min':250, 'max':650, 'step':4}, 'FutMargin': {'default':227, 'min':50, 'max':350, 'step':4}}" --plot --base-time-sec 120 --depth 6 --study-name study_12 --pgn-output study_12.pgn --trials 100 --games-per-trial 500 --threshold-pruner result=0.45 --sampler name=cmaes
+```
+
+##### Result
+```
+
+```
+
+##### Plot
+```
+```
+
+#### Study 13
+`--sampler name=skopt acquisition_function=PI base_estimator=GBRT`
+
+##### Command line
+```
+python tuner.py --engine ./engines/stockfish-modern/stockfish.exe --hash 64 --concurrency 6 --opening-file ./start_opening/ogpt_chess_startpos.epd --input-param "{'RazorMargin': {'default':527, 'min':250, 'max':650, 'step':4}, 'FutMargin': {'default':227, 'min':50, 'max':350, 'step':4}}" --plot --base-time-sec 120 --depth 6 --study-name study_13 --pgn-output study_13.pgn --trials 100 --games-per-trial 500 --threshold-pruner result=0.45 --sampler name=skopt acquisition_function=PI base_estimator=GBRT
+```
+
+##### Result
+```
+study best param: {'FutMargin': 326, 'RazorMargin': 442}
+study best value: 0.5124062500000004
+study best trial number: 99
+```
+
+##### Plot
+![slice13](https://i.imgur.com/2nuHAta.png)
+![hist13](https://i.imgur.com/cGO2k2T.png)
+
 ### 2. Game verification
 
 #### Engine setup
@@ -336,10 +391,26 @@ Finished match
 
 ##### Study 11
 ```
+Score of sf_study_11 vs sf_default: 3998 - 4206 - 1796  [0.490] 10000
+...      sf_study_11 playing White: 2006 - 2134 - 860  [0.487] 5000
+...      sf_study_11 playing Black: 1992 - 2072 - 936  [0.492] 5000
+...      White vs Black: 4078 - 4126 - 1796  [0.498] 10000
+Elo difference: -7.2 +/- 6.2, LOS: 1.1 %, DrawRatio: 18.0 %
+Finished match
 ```
 
 ##### Study 12
 ```
+```
+
+##### Study 13
+```
+Score of sf_study_13 vs sf_default: 4202 - 4324 - 1474  [0.494] 10000
+...      sf_study_13 playing White: 2131 - 2068 - 801  [0.506] 5000
+...      sf_study_13 playing Black: 2071 - 2256 - 673  [0.481] 5000
+...      White vs Black: 4387 - 4139 - 1474  [0.512] 10000
+Elo difference: -4.2 +/- 6.3, LOS: 9.3 %, DrawRatio: 14.7 %
+Finished match
 ```
 
 ### 3. Summary
@@ -360,9 +431,9 @@ study | sampler | model | acq_func | explore/exploit | Elo @trials=100 | Elo @tr
 8 | skopt | GP | LCB  | kappa=1.96, default   | +11.8 | -
 9 | skopt | GP | EI  | xi=0.01, default   | +9.9 | -
 10 | skopt | GP | gp_hedge | -   | -13.1 | -
-11 | optuna | TPE | EI | -   | - | -
+11 | optuna | TPE | EI | -   |-7.2| -
 12 | optuna | CmaEs | EI  | -  | - | -
-13 | skopt | GBRT | PI  | xi=0.01, default  | - | -
+13 | skopt | GBRT | PI  | xi=0.01, default  |-4.2| -
 14 | skopt | ET | PI  | xi=0.01, default  | - | -
 
 
