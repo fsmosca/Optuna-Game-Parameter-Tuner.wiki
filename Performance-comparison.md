@@ -477,14 +477,19 @@ Finished match
 ```
 
 ### 3. Summary
-Elo is from the game match at depth 6 on 10k games.
+#### Studies
+The studies or tuning are all done at depth 6 engine vs engine matches of 500 games per trial to get the objective value. Each study is consists of 100 trials.
 
-`study_num best param vs default param`  
-Default param Elo is set to 0 as reference.
+#### Game validation
+The best param in each study is matched against the default param. The Elo of default param is set to 0 as reference.  
+Elo1 is from a game match at depth 6 on 10k games.
 
-study | sampler | model | acq_func | explore/exploit | Elo @trials=100 | Elo @trials=150 
+#### Time control inference
+Elo2 is from a game match at tc 1s+50ms on 1k games. Average depth is around 13.
+
+study | sampler | model | acq_func | explore/exploit | Elo1 | Elo2 
 :---: | :---: | :---:  | :---: | :---:  | :---: | :---:
-1 | skopt | GP | EI | xi=10000, explore |  -23.7 | -
+1 | skopt | GP | EI | xi=10000, explore |  -23.7 | 2.1 +/- 15.8
 2 | skopt | GP | EI  | xi=0.0001, exploit  | +8.7 | -
 3 | skopt | GP | PI | xi=10000, explore  | +8.4 | -
 4 | skopt | GP | PI  | xi=0.0001, exploit | +10.9 | -
