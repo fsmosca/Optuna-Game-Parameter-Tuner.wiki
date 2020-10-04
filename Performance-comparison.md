@@ -482,17 +482,19 @@ The studies or tuning are all done at depth 6 engine vs engine matches of 500 ga
 
 #### Game validation
 The best param in each study is matched against the default param. The Elo of default param is set to 0 as reference.  
-Elo1 is from a game match at depth 6 on 10k games.
+[Elo1](#table-1) is from a match at [depth 6 on 10k games](#2-game-verification).
 
 #### Time control inference
-Elo2 is from a game match at tc 1s+50ms on 1k games. Average depth is around 13.
+Like in game validation, the best param in each study is also matched against the default param but this match is conducted with a tc (time control).  
+[Elo2](#table-1) is from a match at tc 1s+50ms on 1k games. Average depth is around 13.
 
+#### Table 1
 study | sampler | model | acq_func | explore/exploit | Elo1 | Elo2 
 :---: | :---: | :---:  | :---: | :---:  | :---: | :---:
-1 | skopt | GP | EI | xi=10000, explore |  -23.7 | 2.1 +/- 15.8
-2 | skopt | GP | EI  | xi=0.0001, exploit  | +8.7 | -
-3 | skopt | GP | PI | xi=10000, explore  | +8.4 | -
-4 | skopt | GP | PI  | xi=0.0001, exploit | +10.9 | -
+1 | skopt | GP | EI | xi=10000, explore |  [-23.7 +/- 6.4]((#study-1)) | 2.1 +/- 15.8
+2 | skopt | GP | EI  | xi=0.0001, exploit  | [8.7 +/- 6.3]((#study-2)) | -
+3 | skopt | GP | PI | xi=10000, explore  | [8.4 +/- 6.3](#study-3) | -
+4 | skopt | GP | PI  | xi=0.0001, exploit | [10.9 +/- 6.3](#study-4) | -
 5 | skopt | GP | LCB | kappa=10000, explore  | -1.9 | -
 6 | skopt | GP | LCB | kappa=0.0001, exploit  | -17.6 | -
 7 | skopt | GP | PI  | xi=0.01, default  | +21.2 | -
