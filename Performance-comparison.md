@@ -270,6 +270,22 @@ study best trial number: 99
 ![slice13](https://i.imgur.com/2nuHAta.png)
 ![hist13](https://i.imgur.com/cGO2k2T.png)
 
+#### Study 14
+`--sampler name=skopt acquisition_function=PI base_estimator=ET`
+
+##### Command line
+```
+python tuner.py --engine ./engines/stockfish-modern/stockfish.exe --hash 64 --concurrency 6 --opening-file ./start_opening/ogpt_chess_startpos.epd --input-param "{'RazorMargin': {'default':527, 'min':250, 'max':650, 'step':4}, 'FutMargin': {'default':227, 'min':50, 'max':350, 'step':4}}" --plot --base-time-sec 120 --depth 6 --study-name study_14 --pgn-output study_14.pgn --trials 100 --games-per-trial 500 --threshold-pruner result=0.45 --sampler name=skopt acquisition_function=PI base_estimator=ET
+```
+
+##### Result
+```
+
+```
+
+##### Plot
+
+
 ### 2. Game verification
 
 #### Engine setup
@@ -403,6 +419,12 @@ Finished match
 
 ##### Study 12
 ```
+Score of sf_study_12 vs sf_default: 4393 - 4155 - 1452  [0.512] 10000
+...      sf_study_12 playing White: 2440 - 2037 - 523  [0.540] 5000
+...      sf_study_12 playing Black: 1953 - 2118 - 929  [0.483] 5000
+...      White vs Black: 4558 - 3990 - 1452  [0.528] 10000
+Elo difference: 8.3 +/- 6.3, LOS: 99.5 %, DrawRatio: 14.5 %
+Finished match
 ```
 
 ##### Study 13
@@ -434,7 +456,7 @@ study | sampler | model | acq_func | explore/exploit | Elo @trials=100 | Elo @tr
 9 | skopt | GP | EI  | xi=0.01, default   | +9.9 | -
 10 | skopt | GP | gp_hedge | -   | -13.1 | -
 11 | optuna | TPE | EI | -   |-7.2| -
-12 | optuna | CmaEs | EI  | -  | - | -
+12 | optuna | CmaEs | EI  | -  | +8.3 | -
 13 | skopt | GBRT | PI  | xi=0.01, default  |-4.2| -
 14 | skopt | ET | PI  | xi=0.01, default  | - | -
 
