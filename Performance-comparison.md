@@ -280,10 +280,14 @@ python tuner.py --engine ./engines/stockfish-modern/stockfish.exe --hash 64 --co
 
 ##### Result
 ```
-
+study best param: {'FutMargin': 110, 'RazorMargin': 594}
+study best value: 0.5097031250000001
+study best trial number: 94
 ```
 
 ##### Plot
+![slice14](https://i.imgur.com/nDi99KS.png)
+![hist14](https://i.imgur.com/3gLr1lI.png)
 
 
 ### 2. Game verification
@@ -437,6 +441,16 @@ Elo difference: -4.2 +/- 6.3, LOS: 9.3 %, DrawRatio: 14.7 %
 Finished match
 ```
 
+##### Study 14
+```
+Score of sf_study_14 vs sf_default: 4245 - 4322 - 1433  [0.496] 10000
+...      sf_study_14 playing White: 2059 - 2139 - 802  [0.492] 5000
+...      sf_study_14 playing Black: 2186 - 2183 - 631  [0.500] 5000
+...      White vs Black: 4242 - 4325 - 1433  [0.496] 10000
+Elo difference: -2.7 +/- 6.3, LOS: 20.3 %, DrawRatio: 14.3 %
+Finished match
+```
+
 ### 3. Summary
 Elo is from the game match at depth 6 on 10k games.
 
@@ -458,7 +472,7 @@ study | sampler | model | acq_func | explore/exploit | Elo @trials=100 | Elo @tr
 11 | optuna | TPE | EI | -   |-7.2| -
 12 | optuna | CmaEs | EI  | -  | +8.3 | -
 13 | skopt | GBRT | PI  | xi=0.01, default  |-4.2| -
-14 | skopt | ET | PI  | xi=0.01, default  | - | -
+14 | skopt | ET | PI  | xi=0.01, default |-2.7| -
 
 
 ### References
