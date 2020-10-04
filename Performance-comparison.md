@@ -514,7 +514,7 @@ study | sampler | model | acq_func | explore/exploit | Elo1 | Elo2
 * Optuna
   * [Samplers](https://optuna.readthedocs.io/en/stable/reference/samplers.html)
     * [tpe (Tree-structured Parzen Estimator)](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.samplers.TPESampler.html#optuna.samplers.TPESampler)
-    * [cmaes (Covariance Matrix Adaptation of Evolution Strategy)](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.samplers.CmaEsSampler.html#optuna.samplers.CmaEsSampler)    
+    * [cmaes (Covariance Matrix Adaptation Evolution Strategy)](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.samplers.CmaEsSampler.html#optuna.samplers.CmaEsSampler)    
     * [Integrated skopt samplers](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.integration.SkoptSampler.html)
   * [Threshold pruner](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.pruners.ThresholdPruner.html)
 * scikit-optimize or skopt
