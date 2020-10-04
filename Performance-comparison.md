@@ -473,6 +473,7 @@ study | sampler | model | acq_func | explore/exploit | Elo @trials=100 | Elo @tr
 12 | optuna | CmaEs | EI  | -  | +8.3 | -
 13 | skopt | GBRT | PI  | xi=0.01, loss=quantile  |-4.2| -
 14 | skopt | ET | PI  | xi=0.01, default |-2.7| -
+14 | skopt | RT | PI  | - |-2.7| -
 
 
 ### References
@@ -484,6 +485,8 @@ study | sampler | model | acq_func | explore/exploit | Elo @trials=100 | Elo @tr
   * [Threshold pruner](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.pruners.ThresholdPruner.html)
 * scikit-optimize or skopt
   * [Optimizer](https://scikit-optimize.github.io/stable/modules/generated/skopt.Optimizer.html#skopt.Optimizer)
+  * [GP](https://scikit-optimize.github.io/stable/modules/generated/skopt.learning.GaussianProcessRegressor.html#skopt.learning.GaussianProcessRegressor)
   * [GBRT](https://scikit-optimize.github.io/stable/modules/generated/skopt.learning.GradientBoostingQuantileRegressor.html?highlight=gradientboostingregressor)
   * [ET](https://scikit-optimize.github.io/stable/modules/generated/skopt.learning.ExtraTreesRegressor.html?highlight=extratrees#skopt.learning.ExtraTreesRegressor)
+  * [RT](https://scikit-optimize.github.io/stable/modules/generated/skopt.learning.RandomForestRegressor.html#skopt.learning.RandomForestRegressor)
   * [Exploration and Exploitation](https://scikit-optimize.github.io/stable/auto_examples/exploration-vs-exploitation.html#sphx-glr-auto-examples-exploration-vs-exploitation-py)
