@@ -484,4 +484,5 @@ study | sampler | model | acq_func | explore/exploit | Elo @trials=100 | Elo @tr
   * [Threshold pruner](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.pruners.ThresholdPruner.html)
 * scikit-optimize or skopt
   * [Optimizer](https://scikit-optimize.github.io/stable/modules/generated/skopt.Optimizer.html#skopt.Optimizer)
+  * [GBRT](https://scikit-optimize.github.io/stable/modules/generated/skopt.learning.GradientBoostingQuantileRegressor.html?highlight=gradientboostingregressor)
   * [Exploration and Exploitation](https://scikit-optimize.github.io/stable/auto_examples/exploration-vs-exploitation.html#sphx-glr-auto-examples-exploration-vs-exploitation-py)
