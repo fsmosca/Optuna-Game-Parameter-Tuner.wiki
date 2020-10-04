@@ -492,7 +492,7 @@ Like in game validation, the best param in each study is also matched against th
 study | sampler | model | acq_func | explore/exploit | Elo1 | Elo2 
 :---: | :---: | :---:  | :---: | :---:  | :---: | :---:
 1 | skopt | GP | EI | xi=10000, explore |  [-23.7 +/- 6.4]((#study-1)) | 2.1 +/- 15.8
-2 | skopt | GP | EI  | xi=0.0001, exploit  | [8.7 +/- 6.3]((#study-2)) | -
+2 | skopt | GP | EI  | xi=0.0001, exploit  | [8.7 +/- 6.3]((#study-2) | -
 3 | skopt | GP | PI | xi=10000, explore  | [8.4 +/- 6.3](#study-3) | -
 4 | skopt | GP | PI  | xi=0.0001, exploit | [10.9 +/- 6.3](#study-4) | -
 5 | skopt | GP | LCB | kappa=10000, explore  | -1.9 | -
