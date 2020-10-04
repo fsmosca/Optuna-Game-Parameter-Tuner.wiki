@@ -502,7 +502,7 @@ study | sampler | model | acq_func | explore/exploit | Elo1 | Elo2
 7 | skopt | GP | PI  | xi=0.01, default  | +21.2 | -12.9 +/- 16.2
 8 | skopt | GP | LCB  | kappa=1.96, default   | +11.8 | 6.9 +/- 15.9
 9 | skopt | GP | EI  | xi=0.01, default   | +9.9 | -5.9 +/- 15.9
-10 | skopt | GP | gp_hedge | -   | -13.1 | -
+10 | skopt | GP | gp_hedge | -   | -13.1 | 11.8 +/- 15.9
 11 | optuna | TPE | EI | -   |-7.2| -
 12 | optuna | CmaEs | EI  | -  | +8.3 | -
 13 | skopt | GBRT | PI  | xi=0.01, loss=quantile  |-4.2| -
