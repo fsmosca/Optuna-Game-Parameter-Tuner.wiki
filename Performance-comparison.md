@@ -473,7 +473,7 @@ study | sampler | model | acq_func | explore/exploit | Elo @trials=100 | Elo @tr
 12 | optuna | CmaEs | EI  | -  | +8.3 | -
 13 | skopt | GBRT | PI  | xi=0.01, loss=quantile  |-4.2| -
 14 | skopt | ET | PI  | xi=0.01, default |-2.7| -
-14 | skopt | RT | PI  | - |-2.7| -
+15 | skopt | RT | PI  | xi=0.01, default |-2.7| -
 
 
 ### References
