@@ -496,7 +496,7 @@ study | sampler | model | acq_func | explore/exploit | Elo1 | Elo2
 1 | skopt | GP | EI | xi=10000, explore |  [-23.7 +/- 6.4](#study-1) | 2.1 +/- 15.8
 2 | skopt | GP | EI  | xi=0.0001, exploit  | [8.7 +/- 6.3](#study-2) | -8.0 +/- 15.9
 3 | skopt | GP | PI | xi=10000, explore  | [8.4 +/- 6.3](#study-3) | -10.8 +/- 16.1
-4 | skopt | GP | PI  | xi=0.0001, exploit | [10.9 +/- 6.3](#study-4) | -
+4 | skopt | GP | PI  | xi=0.0001, exploit | [10.9 +/- 6.3](#study-4) | -9.4 +/- 16.1
 5 | skopt | GP | LCB | kappa=10000, explore  | -1.9 | -
 6 | skopt | GP | LCB | kappa=0.0001, exploit  | -17.6 | -
 7 | skopt | GP | PI  | xi=0.01, default  | +21.2 | -
