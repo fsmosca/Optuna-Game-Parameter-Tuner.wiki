@@ -3,6 +3,8 @@ Performance comparison among different surrogate models, acquisition functions a
 
 The tuning is done by matching the `test_engine` vs `base_engine`. The `test_engine` will take the param from the optimizer while the `base_engine` will use the best param. In the beginning the best param is the default param and this is used by the `base_engine`. After the match (500 games at depth 6 in this case see sample tuning [command line](#command-line)), the result is sent to the optimizer. And if the `test_engine` won (greater than 50%) the best param is updated. In the next trial the `base_engine` will use the current best param while the `test_engine` will take new param suggested by the optimizer.
 
+Studies are run with Optuna Game Parameter Tuner v0.19.0
+
 ### 1. Study
 ```
 engine: stockfish
