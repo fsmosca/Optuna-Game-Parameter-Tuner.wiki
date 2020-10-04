@@ -466,6 +466,16 @@ Elo difference: -2.7 +/- 6.3, LOS: 20.3 %, DrawRatio: 14.3 %
 Finished match
 ```
 
+##### Study 15
+```
+Score of sf_study_15 vs sf_default: 4421 - 4380 - 1199  [0.502] 10000
+...      sf_study_15 playing White: 2425 - 2002 - 573  [0.542] 5000
+...      sf_study_15 playing Black: 1996 - 2378 - 626  [0.462] 5000
+...      White vs Black: 4803 - 3998 - 1199  [0.540] 10000
+Elo difference: 1.4 +/- 6.4, LOS: 66.9 %, DrawRatio: 12.0 %
+Finished match
+```
+
 ### 3. Summary
 Elo is from the game match at depth 6 on 10k games.
 
@@ -488,7 +498,7 @@ study | sampler | model | acq_func | explore/exploit | Elo @trials=100 | Elo @tr
 12 | optuna | CmaEs | EI  | -  | +8.3 | -
 13 | skopt | GBRT | PI  | xi=0.01, loss=quantile  |-4.2| -
 14 | skopt | ET | PI  | xi=0.01, default |-2.7| -
-15 | skopt | RF | PI  | xi=0.01, default | -| -
+15 | skopt | RF | PI  | xi=0.01, default |+1.4| -
 
 
 ### References
