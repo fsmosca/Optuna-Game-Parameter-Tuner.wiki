@@ -285,9 +285,24 @@ study best value: 0.5097031250000001
 study best trial number: 94
 ```
 
+#### Study 15
+`--sampler name=skopt acquisition_function=PI base_estimator=RF`
+
+##### Command line
+```
+python tuner.py --engine ./engines/stockfish-modern/stockfish.exe --hash 64 --concurrency 6 --opening-file ./start_opening/ogpt_chess_startpos.epd --input-param "{'RazorMargin': {'default':527, 'min':250, 'max':650, 'step':4}, 'FutMargin': {'default':227, 'min':50, 'max':350, 'step':4}}" --plot --base-time-sec 120 --depth 6 --study-name study_15 --pgn-output study_15.pgn --trials 100 --games-per-trial 500 --threshold-pruner result=0.45 --sampler name=skopt acquisition_function=PI base_estimator=RF
+```
+
+##### Result
+```
+study best param: {'FutMargin': 166, 'RazorMargin': 254}
+study best value: 0.5099531250000003
+study best trial number: 98
+```
+
 ##### Plot
-![slice14](https://i.imgur.com/nDi99KS.png)
-![hist14](https://i.imgur.com/3gLr1lI.png)
+![slice15](https://i.imgur.com/qzI1DCf.png)
+![hist15](https://i.imgur.com/8bDGChd.png)
 
 
 ### 2. Game verification
