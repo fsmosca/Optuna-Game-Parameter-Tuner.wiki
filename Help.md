@@ -1,7 +1,7 @@
 ```c++
 python tuner.py -h
 
-usage: Optuna Game Parameter Tuner v0.22.0 [-h] --engine ENGINE [--hash HASH] [--trials TRIALS] [--concurrency CONCURRENCY] [--games-per-trial GAMES_PER_TRIAL] [--study-name STUDY_NAME] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC]
+usage: Optuna Game Parameter Tuner v0.22.2 [-h] --engine ENGINE [--hash HASH] [--trials TRIALS] [--concurrency CONCURRENCY] [--games-per-trial GAMES_PER_TRIAL] [--study-name STUDY_NAME] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC]
                                            [--depth DEPTH] --opening-file OPENING_FILE [--variant VARIANT] [--pgn-output PGN_OUTPUT] [--plot] [--initial-best-value INITIAL_BEST_VALUE] [--save-plots-every-trial SAVE_PLOTS_EVERY_TRIAL]
                                            [--fix-base-param] [--match-manager MATCH_MANAGER] [--protocol PROTOCOL] [--sampler [name= [option_name= ...]]] [--threshold-pruner [result= [games= ...]]] --input-param INPUT_PARAM [-v]
 
@@ -66,8 +66,10 @@ optional arguments:
                           --sampler name=skopt acquisition_function=EI xi=0.0001
                           Note: negative xi does not work with PI, but will work with EI.
                           Ref.: https://scikit-optimize.github.io/stable/auto_examples/exploration-vs-exploitation.html#sphx-glr-auto-examples-exploration-vs-exploitation-py
-                          Instead of using GP one can also use RT or ET or GBRT:
-                          --sampler name=skopt base_estimator=GBRT
+                          skopt has base_estimator options namely: GP, RF, ET and GBRT, default is GP.
+                          GP=Gaussian Process, RF=Random Forest, ET=Extra Tree, GBRT=Gradient Boosted Regressor Tree.
+                          Example:
+                          --sampler name=skopt base_estimator=GBRT acquisition_function=EI ...
   --threshold-pruner [result= [games= ...]]
                         A trial pruner used to prune or stop unpromising trials.
                         Example:
@@ -77,7 +79,7 @@ optional arguments:
                         prune the trial or stop the engine match. Get new param
                         from optimizer and start a new trial.
                         Default values:
-                        result=0.45, games=games_per_trial/2, interval=1
+                        result=0.25, games=games_per_trial/2, interval=1
                         Example:
                         tuner.py --threshold-pruner ...
   --input-param INPUT_PARAM
@@ -88,5 +90,5 @@ optional arguments:
                         --input-param "{'pawn': {'default': 92, 'min': 90, 'max': 120, 'step': 2}, 'knight': {'default': 300, 'min': 250, 'max': 350, 'step': 2}}"
   -v, --version         show program's version number and exit
 
-Optuna Game Parameter Tuner v0.22.0
+Optuna Game Parameter Tuner v0.22.2
 ```
