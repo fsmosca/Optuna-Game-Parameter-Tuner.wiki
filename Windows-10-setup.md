@@ -3,7 +3,7 @@
   * Link: https://www.python.org/downloads/
 * Create game_param_tuner folder on your c or other drive. I will use my d drive. Use your windows explorer to create a folder. It would look like this.  
   `d:\game_param_tuner`
-* Download this <a href="https://github.com/fsmosca/Optuna-Game-Parameter-Tuner" target="_blank">repo</a>, see at the top right.  
+* Download this [repo](https://github.com/fsmosca/Optuna-Game-Parameter-Tuner), see at the top right.  
   * Code->Download ZIP
 * Put the downloaded file `Optuna-Game-Parameter-Tuner-master.zip` into the `game_param_tuner` folder.  
 * Run powershell as administrator.  
