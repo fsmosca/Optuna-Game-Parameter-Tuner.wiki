@@ -1,16 +1,24 @@
 ```c++
 python tuner.py -h
 
-usage: Optuna Game Parameter Tuner v0.22.2 [-h] --engine ENGINE [--hash HASH] [--trials TRIALS] [--concurrency CONCURRENCY] [--games-per-trial GAMES_PER_TRIAL] [--study-name STUDY_NAME] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC]
-                                           [--depth DEPTH] --opening-file OPENING_FILE [--variant VARIANT] [--pgn-output PGN_OUTPUT] [--plot] [--initial-best-value INITIAL_BEST_VALUE] [--save-plots-every-trial SAVE_PLOTS_EVERY_TRIAL]
-                                           [--fix-base-param] [--match-manager MATCH_MANAGER] [--protocol PROTOCOL] [--sampler [name= [option_name= ...]]] [--threshold-pruner [result= [games= ...]]] --input-param INPUT_PARAM [-v]
+usage: Optuna Game Parameter Tuner v0.29.1 [-h] --engine ENGINE [--trials TRIALS] [--concurrency CONCURRENCY]
+                                           [--games-per-trial GAMES_PER_TRIAL] [--study-name STUDY_NAME]
+                                           [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC]
+                                           [--depth DEPTH] [--nodes NODES] --opening-file OPENING_FILE
+                                           [--opening-format OPENING_FORMAT] [--variant VARIANT]
+                                           [--pgn-output PGN_OUTPUT] [--plot]
+                                           [--initial-best-value INITIAL_BEST_VALUE]
+                                           [--save-plots-every-trial SAVE_PLOTS_EVERY_TRIAL] [--fix-base-param]
+                                           [--match-manager MATCH_MANAGER] [--protocol PROTOCOL]
+                                           [--sampler [name= [option_name= ...]]]
+                                           [--threshold-pruner [result= [games= ...]]] --input-param INPUT_PARAM [-v]
+                                           [--common-param COMMON_PARAM]
 
 Optimize parameter values of a game agent using optuna framework.
 
 optional arguments:
   -h, --help            show this help message and exit
   --engine ENGINE       Engine filename or engine path and filename.
-  --hash HASH           Engine memory in MB, default=64.
   --trials TRIALS       Trials to try, default=1000.
   --concurrency CONCURRENCY
                         Number of game matches to run concurrently, default=1.
@@ -30,11 +38,17 @@ optional arguments:
                         If depth is high say 24 and you want this depth
                         to be always respected increase the base time control.
                         tuner.py --depth 24 --base-time-sec 300 ...
+  --nodes NODES         The maximum search nodes that the engine is allowed.
+                        Example:
+                        python tuner.py --nodes 1000 ...
+                        Time and depth control will not be followed.
   --opening-file OPENING_FILE
                         Start opening filename in pgn, fen or epd format.
                         If match manager is cutechess, you can use pgn, fen
                         or epd format. The format is hard-coded currently.
                         You have to modify the code.
+  --opening-format OPENING_FORMAT
+                        Can be pgn, or epd for cutechess match manager,default is pgn, for duel.py no need as it will use epd or fen.
   --variant VARIANT     Game variant, default=normal.
   --pgn-output PGN_OUTPUT
                         Output pgn filename, default=optuna_games.pgn.
@@ -88,7 +102,14 @@ optional arguments:
                         --input-param "{'pawn': {'default': 92, 'min': 90, 'max': 120, 'step': 2}}"
                         Example 2 with 2 parameters:
                         --input-param "{'pawn': {'default': 92, 'min': 90, 'max': 120, 'step': 2}, 'knight': {'default': 300, 'min': 250, 'max': 350, 'step': 2}}"
+                        Example 3 with 1 parameter but float value:
+                        --input-param "{'CPuct': {'default': 0.5, 'min': 0.1, 'max': 3.0, 'step': 0.05, 'type': 'float'}}"
   -v, --version         show program's version number and exit
+  --common-param COMMON_PARAM
+                        The parameters that will be sent to both test and base engines.
+                        Make sure that this param is not included in the input-param.
+                        Example:
+                        --common-param "{'RookOpenFile': 92, 'KnightOutpost': 300}"
 
-Optuna Game Parameter Tuner v0.22.2
+Optuna Game Parameter Tuner v0.29.0
 ```
