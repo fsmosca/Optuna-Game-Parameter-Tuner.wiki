@@ -8,8 +8,9 @@ KnightValueEn = 315
 RookValueOp = 493
 RookValueEn = 525
 ```
+Op stands for Opening while En stands for Ending.
 
-The calculation of performance as verification of the optimized parameter values will be done by a round-robin tournament among the default, tpe multivariate and that of cmaes. Each pair is consist of 2000 games at a time control of 10s+50ms.
+The calculation of performance as verification of the optimized parameter values will be done by a round-robin tournament among the default, tpe multivariate and that of cmaes. Each pair will be a match of 2000 games at a time control of 10s+50ms.
 
 Optuna version that will be used in this optimization is 2.6.0.
 
