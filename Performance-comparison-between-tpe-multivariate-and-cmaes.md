@@ -1,5 +1,5 @@
 ## A. Setup
-The goal is to find which sampler is better when the objective is to find the best values of knights and rooks using Deuterium engine. The objective value is calculated from the result of engine vs engine match at 200 games with a time control of 2s+50ms. This study has 100 trials, once the two studies are completed the resulting optimized parameter values from both samplers will be tested against the default parameter values of Deuterium.
+The goal is to find which sampler is better [tpe multivariate](https://medium.com/optuna/multivariate-tpe-makes-optuna-even-more-powerful-63c4bfbaebe2) or [cmaes](https://medium.com/optuna/introduction-to-cma-es-sampler-ee68194c8f88), when the objective is to find the best values of knights and rooks using Deuterium engine. The objective value is calculated from the result of engine vs engine match at 200 games with a time control of 2s+50ms. This study has 100 trials, once the two studies are completed the resulting optimized parameter values from both samplers will be tested against the default parameter values of Deuterium.
 
 #### Default knight and rook values of Deuterium
 ```
@@ -26,7 +26,7 @@ This optimization requires that the best parameter values has to beat the old be
 That means in a match of 200 games the best parameter should score more than 110 points. This high margin of winning increases the  probability that the parameter output after the optimization is truly the best.
 
 ## D. Command line
-### tpe batch file
+### tpe multivariate batch file
 ```
 set study_name=tpe_multivariate
 set engine_file=./engines/deuterium/deuterium.exe
