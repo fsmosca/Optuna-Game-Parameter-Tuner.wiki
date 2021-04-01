@@ -20,7 +20,12 @@ Rook values are close to 500, in RookValueEn the max is 700, this is a test of h
 --input-param "{'KnightValueOp': {'default':225, 'min':200, 'max':400, 'step':1}, 'KnightValueEn': {'default':215, 'min':200, 'max':400, 'step':1}, 'RookValueOp': {'default':400, 'min':300, 'max':600, 'step':1}, 'RookValueEn': {'default':625, 'min':400, 'max':700, 'step':1}}"
 ```
 
-## C. Command line
+## C. The initial best value
+This optimization requires that the best parameter values has to beat the old best parameter values by more than 55%.  
+`--initial-best-value=0.55`  
+That means in a match of 200 games the best parameter should score more than 110 points. This high margin of winning increases the  probability that the parameter output after the optimization is truly the best.
+
+## D. Command line
 ### tpe batch file
 ```
 set study_name=tpe_multivariate
@@ -55,9 +60,10 @@ python tuner.py --study-name %study_name% --sampler name=cmaes ^
 --threshold-pruner result=%threshold_pruner_result%
 ```
 
-## D. Optimization Results
+## E. Optimization Results
 
 ### tpe multivariate best parameters
+The best trial found was at 88, that means succeeding trials such as 89 to 100 could not beat trial 88 by more than 55% score from engine vs engine match.
 ```
 study best param: {'KnightValueEn': 293, 'KnightValueOp': 329, 'RookValueEn': 526, 'RookValueOp': 543}
 study best value: 0.5511718750000001
@@ -67,5 +73,10 @@ study best trial number: 88
 ### cmaes best parameters
 ```
 Optimization is in progress.
+```
+
+## F. Game verification
+Round-robin results
+```
 ```
 
