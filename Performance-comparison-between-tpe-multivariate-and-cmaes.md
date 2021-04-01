@@ -1,0 +1,70 @@
+## Setup
+The goal is to find which sampler is better when the objective is to find the best values of knights and rooks using Deuterium engine. The objective value is calculated from the result of engine vs engine match at 200 games with a time control of 2s+50ms. This study has 100 trials, once the two studies are completed the resulting optimized parameter values from both samplers will be tested against the default parameter values of Deuterium.
+
+#### Default knight and rook values of Deuterium
+```
+KnightValueOp = 325
+KnightValueEn = 315
+RookValueOp = 493
+RookValueEn = 525
+```
+
+The calculation of performance as verification of the optimized parameter values will be done by a round-robin tournament among the default, tpe multivariate and that of cmaes. Each pair is consist of 2000 games at a time control of 10s+50ms.
+
+Optuna version that will be used in this optimization is 2.6.0.
+
+## Parameters
+The parameters to be optimized along with its low and high values are:
+```
+--input-param "{'KnightValueOp': {'default':225, 'min':200, 'max':400, 'step':1}, 'KnightValueEn': {'default':215, 'min':200, 'max':400, 'step':1}, 'RookValueOp': {'default':400, 'min':300, 'max':600, 'step':1}, 'RookValueEn': {'default':625, 'min':400, 'max':700, 'step':1}}"
+```
+
+## Command line
+### tpe batch file
+```
+set study_name=tpe_multivariate
+set engine_file=./engines/deuterium/deuterium.exe
+set threshold_pruner_result=0.35
+
+python tuner.py --study-name %study_name% --sampler name=tpe multivariate=true ^
+--initial-best-value=0.55 ^
+--engine %engine_file% --common-param "{'Hash': 128}" ^
+--concurrency 6 --opening-file ./start_opening/ogpt_chess_startpos.epd --opening-format epd ^
+--input-param "{'KnightValueOp': {'default':225, 'min':200, 'max':400, 'step':1}, 'KnightValueEn': {'default':215, 'min':200, 'max':400, 'step':1}, 'RookValueOp': {'default':400, 'min':300, 'max':600, 'step':1}, 'RookValueEn': {'default':625, 'min':400, 'max':700, 'step':1}}" ^
+--games-per-trial 200 --trials 100 ^
+--base-time-sec 2 --inc-time-sec 0.05 ^
+--pgn-output %study_name%.pgn ^
+--threshold-pruner result=%threshold_pruner_result%
+```
+
+### cmaes batch file
+```
+set study_name=cmaes
+set engine_file=./engines/deuterium/deuterium.exe
+set threshold_pruner_result=0.35
+
+python tuner.py --study-name %study_name% --sampler name=cmaes ^
+--initial-best-value=0.55 ^
+--engine %engine_file% --common-param "{'Hash': 128}" ^
+--concurrency 6 --opening-file ./start_opening/ogpt_chess_startpos.epd --opening-format epd ^
+--input-param "{'KnightValueOp': {'default':225, 'min':200, 'max':400, 'step':1}, 'KnightValueEn': {'default':215, 'min':200, 'max':400, 'step':1}, 'RookValueOp': {'default':400, 'min':300, 'max':600, 'step':1}, 'RookValueEn': {'default':625, 'min':400, 'max':700, 'step':1}}" ^
+--games-per-trial 200 --trials 100 ^
+--base-time-sec 2 --inc-time-sec 0.05 ^
+--pgn-output %study_name%.pgn ^
+--threshold-pruner result=%threshold_pruner_result%
+```
+
+## Optimization Results
+
+### tpe multivariate best parameters
+```
+study best param: {'KnightValueEn': 293, 'KnightValueOp': 329, 'RookValueEn': 526, 'RookValueOp': 543}
+study best value: 0.5511718750000001
+study best trial number: 88
+```
+
+### cmaes best parameters
+```
+Optimization is in progress.
+```
+
