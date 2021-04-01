@@ -14,8 +14,8 @@ The calculation of performance as verification of the optimized parameter values
 
 Optuna version that will be used in this optimization is 2.6.0.
 
-## B. Parameters
-The parameters to be optimized along with its low and high values are:
+## B. Parameters to be optimized
+Rook values are close to 500, in RookValueEn the max is 700, this is a test of how the samplers would handle such a wider range since both are limited to only 100 trials.
 ```
 --input-param "{'KnightValueOp': {'default':225, 'min':200, 'max':400, 'step':1}, 'KnightValueEn': {'default':215, 'min':200, 'max':400, 'step':1}, 'RookValueOp': {'default':400, 'min':300, 'max':600, 'step':1}, 'RookValueEn': {'default':625, 'min':400, 'max':700, 'step':1}}"
 ```
