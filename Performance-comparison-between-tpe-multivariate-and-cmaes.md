@@ -1,4 +1,4 @@
-## Setup
+## A. Setup
 The goal is to find which sampler is better when the objective is to find the best values of knights and rooks using Deuterium engine. The objective value is calculated from the result of engine vs engine match at 200 games with a time control of 2s+50ms. This study has 100 trials, once the two studies are completed the resulting optimized parameter values from both samplers will be tested against the default parameter values of Deuterium.
 
 #### Default knight and rook values of Deuterium
@@ -14,13 +14,13 @@ The calculation of performance as verification of the optimized parameter values
 
 Optuna version that will be used in this optimization is 2.6.0.
 
-## Parameters
+## B. Parameters
 The parameters to be optimized along with its low and high values are:
 ```
 --input-param "{'KnightValueOp': {'default':225, 'min':200, 'max':400, 'step':1}, 'KnightValueEn': {'default':215, 'min':200, 'max':400, 'step':1}, 'RookValueOp': {'default':400, 'min':300, 'max':600, 'step':1}, 'RookValueEn': {'default':625, 'min':400, 'max':700, 'step':1}}"
 ```
 
-## Command line
+## C. Command line
 ### tpe batch file
 ```
 set study_name=tpe_multivariate
@@ -55,7 +55,7 @@ python tuner.py --study-name %study_name% --sampler name=cmaes ^
 --threshold-pruner result=%threshold_pruner_result%
 ```
 
-## Optimization Results
+## D. Optimization Results
 
 ### tpe multivariate best parameters
 ```
