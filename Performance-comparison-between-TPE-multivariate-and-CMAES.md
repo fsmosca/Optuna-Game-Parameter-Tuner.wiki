@@ -78,35 +78,45 @@ study best trial number: 7
 ```
 
 ## F. Game verification
+#### Test condition
+format: round-robin  
+games per pair: 2000  
+start pgn: [mabigat.pgn](https://github.com/fsmosca/Mabigat/tree/main/book)  
+each start position is played twice, side reversed: Yes  
+time control: 10s+50ms  
+tournament manager: cutechess-cli
+
+#### Update
 Total games to be played is 6000. This is the round-robin results so far, default as reference is set at rating 0.0.
+
 ```
 Summary:
 
-   # PLAYER             :  RATING  POINTS  PLAYED   (%)
-   1 default            :     0.0   469.5     908    52
-   2 cmaes              :   -11.6   447.5     909    49
-   3 tpemultivariate    :   -12.5   446.0     909    49
+   # PLAYER             :  RATING  ERROR  POINTS  PLAYED   (%)
+   1 cmaes              :     1.8   11.7  1200.5    2393    50
+   2 tpemultivariate    :     1.2   11.1  1197.5    2393    50
+   3 default            :     0.0   ----  1191.0    2392    50
 ```
 
 ```
 Head to head statistics:
 
-1) default           0.0 :    908 (+234,=471,-203),  51.7 %
+1) cmaes           1.8 :   2393 (+594,=1213,-586),  50.2 %
 
-   vs.                    :  games (   +,   =,   -),   (%) :    Diff
-   cmaes                  :    454 ( 117, 234, 103),  51.5 :   +11.6
-   tpemultivariate        :    454 ( 117, 237, 100),  51.9 :   +12.5
+   vs.                    :  games (   +,    =,   -),   (%) :    Diff,    SD, CFS (%)
+   tpemultivariate        :   1197 ( 299,  608, 290),  50.4 :    +0.6,   5.8,   54.1
+   default                :   1196 ( 295,  605, 296),  50.0 :    +1.8,   6.0,   61.7
 
-2) cmaes           -11.6 :    909 (+216,=463,-230),  49.2 %
+2) tpemultivariate 1.2 :   2393 (+587,=1221,-585),  50.0 %
 
-   vs.                    :  games (   +,   =,   -),   (%) :    Diff
-   default                :    454 ( 103, 234, 117),  48.5 :   -11.6
-   tpemultivariate        :    455 ( 113, 229, 113),  50.0 :    +0.8
+   vs.                    :  games (   +,    =,   -),   (%) :    Diff,    SD, CFS (%)
+   cmaes                  :   1197 ( 290,  608, 299),  49.6 :    -0.6,   5.8,   45.9
+   default                :   1196 ( 297,  613, 286),  50.5 :    +1.2,   5.7,   58.2
 
-3) tpemultivariate -12.5 :    909 (+213,=466,-230),  49.1 %
+3) default         0.0 :   2392 (+582,=1218,-592),  49.8 %
 
-   vs.                    :  games (   +,   =,   -),   (%) :    Diff
-   default                :    454 ( 100, 237, 117),  48.1 :   -12.5
-   cmaes                  :    455 ( 113, 229, 113),  50.0 :    -0.8
+   vs.                    :  games (   +,    =,   -),   (%) :    Diff,    SD, CFS (%)
+   cmaes                  :   1196 ( 296,  605, 295),  50.0 :    -1.8,   6.0,   38.3
+   tpemultivariate        :   1196 ( 286,  613, 297),  49.5 :    -1.2,   5.7,   41.8
 ```
 
