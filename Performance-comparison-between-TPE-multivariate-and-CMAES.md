@@ -83,30 +83,30 @@ Total games to be played is 6000. This is the round-robin results so far, defaul
 Summary:
 
    # PLAYER             :  RATING  POINTS  PLAYED   (%)
-   1 cmaes              :     9.2   184.0     360    51
-   2 tpemultivariate    :     2.7   178.5     359    50
-   3 default            :     0.0   176.5     359    49
+   1 default            :     0.0   469.5     908    52
+   2 cmaes              :   -11.6   447.5     909    49
+   3 tpemultivariate    :   -12.5   446.0     909    49
 ```
 
 ```
 Head to head statistics:
 
-1) cmaes           9.2 :    360 (+89,=190,-81),  51.1 %
+1) default           0.0 :    908 (+234,=471,-203),  51.7 %
 
-   vs.                    :  games (  +,   =,  -),   (%) :    Diff
-   tpemultivariate        :    180 ( 46,  94, 40),  51.7 :    +6.5
-   default                :    180 ( 43,  96, 41),  50.6 :    +9.2
+   vs.                    :  games (   +,   =,   -),   (%) :    Diff
+   cmaes                  :    454 ( 117, 234, 103),  51.5 :   +11.6
+   tpemultivariate        :    454 ( 117, 237, 100),  51.9 :   +12.5
 
-2) tpemultivariate 2.7 :    359 (+81,=195,-83),  49.7 %
+2) cmaes           -11.6 :    909 (+216,=463,-230),  49.2 %
 
-   vs.                    :  games (  +,   =,  -),   (%) :    Diff
-   cmaes                  :    180 ( 40,  94, 46),  48.3 :    -6.5
-   default                :    179 ( 41, 101, 37),  51.1 :    +2.7
+   vs.                    :  games (   +,   =,   -),   (%) :    Diff
+   default                :    454 ( 103, 234, 117),  48.5 :   -11.6
+   tpemultivariate        :    455 ( 113, 229, 113),  50.0 :    +0.8
 
-3) default         0.0 :    359 (+78,=197,-84),  49.2 %
+3) tpemultivariate -12.5 :    909 (+213,=466,-230),  49.1 %
 
-   vs.                    :  games (  +,   =,  -),   (%) :    Diff
-   cmaes                  :    180 ( 41,  96, 43),  49.4 :    -9.2
-   tpemultivariate        :    179 ( 37, 101, 41),  48.9 :    -2.7
+   vs.                    :  games (   +,   =,   -),   (%) :    Diff
+   default                :    454 ( 100, 237, 117),  48.1 :   -12.5
+   cmaes                  :    455 ( 113, 229, 113),  50.0 :    -0.8
 ```
 
