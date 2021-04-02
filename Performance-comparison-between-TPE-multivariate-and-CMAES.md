@@ -86,37 +86,48 @@ each start position is played twice, side reversed: Yes
 time control: 10s+50ms  
 tournament manager: cutechess-cli
 
-#### Update
-Total games to be played is 6000. This is the round-robin results so far, default as reference is set at rating 0.0.
+#### Final result table
+cmaes is better with a score of 2008/4000, tpe multivariate scored 1970/4000. In terms of rating cmaes leads by +4.5, not a statistically significant as this lead is still within the error margin of +/- 9 at 95% confidence level. 
+
+In the head to head encounter cmaes won over tpe multivariate with a stats of `2000 ( 519, 1010, 471)`, that is 2000 games, 519 wins, 1010 draws and 471 loses.
+
+Both optimized parameters are still behind the default values but default lead is also not statistically significant as the error of +/-9 is still larger that its lead.
 
 ```
 Summary:
 
    # PLAYER             :  RATING  ERROR  POINTS  PLAYED   (%)
-   1 cmaes              :     1.8   11.7  1200.5    2393    50
-   2 tpemultivariate    :     1.2   11.1  1197.5    2393    50
-   3 default            :     0.0   ----  1191.0    2392    50
+   1 default            :     0.0   ----  2022.0    4000    51
+   2 cmaes              :    -1.6    8.7  2008.0    4000    50
+   3 tpemultivariate    :    -6.1    9.1  1970.0    4000    49
 ```
 
 ```
 Head to head statistics:
 
-1) cmaes           1.8 :   2393 (+594,=1213,-586),  50.2 %
+1) default          0.0 :   4000 (+997,=2050,-953),  50.5 %
 
    vs.                    :  games (   +,    =,   -),   (%) :    Diff,    SD, CFS (%)
-   tpemultivariate        :   1197 ( 299,  608, 290),  50.4 :    +0.6,   5.8,   54.1
-   default                :   1196 ( 295,  605, 296),  50.0 :    +1.8,   6.0,   61.7
+   cmaes                  :   2000 ( 506, 1020, 474),  50.8 :    +1.6,   4.5,   64.4
+   tpemultivariate        :   2000 ( 491, 1030, 479),  50.3 :    +6.1,   4.7,   90.5
 
-2) tpemultivariate 1.2 :   2393 (+587,=1221,-585),  50.0 %
-
-   vs.                    :  games (   +,    =,   -),   (%) :    Diff,    SD, CFS (%)
-   cmaes                  :   1197 ( 290,  608, 299),  49.6 :    -0.6,   5.8,   45.9
-   default                :   1196 ( 297,  613, 286),  50.5 :    +1.2,   5.7,   58.2
-
-3) default         0.0 :   2392 (+582,=1218,-592),  49.8 %
+2) cmaes           -1.6 :   4000 (+993,=2030,-977),  50.2 %
 
    vs.                    :  games (   +,    =,   -),   (%) :    Diff,    SD, CFS (%)
-   cmaes                  :   1196 ( 296,  605, 295),  50.0 :    -1.8,   6.0,   38.3
-   tpemultivariate        :   1196 ( 286,  613, 297),  49.5 :    -1.2,   5.7,   41.8
+   default                :   2000 ( 474, 1020, 506),  49.2 :    -1.6,   4.5,   35.6
+   tpemultivariate        :   2000 ( 519, 1010, 471),  51.2 :    +4.5,   4.5,   83.9
+
+3) tpemultivariate -6.1 :   4000 (+950,=2040,-1010),  49.3 %
+
+   vs.                    :  games (   +,    =,    -),   (%) :    Diff,    SD, CFS (%)
+   default                :   2000 ( 479, 1030,  491),  49.7 :    -6.1,   4.7,    9.5
+   cmaes                  :   2000 ( 471, 1010,  519),  48.8 :    -4.5,   4.5,
+```
+
+One reason why the samplers could not beat the default is that the calculation of objective value is only 200 games, whereas in our game verification tests it is 4000 games. Surely there can be some positions in game verification that are not represented during objective measurement. Also the default values had been tested to more than 10k games during its development, it would be difficult for it be defeated easily.
+
+The samplers are not really doing bad, they managed to perform close to the default even if they are given a wider range of search space.
+```
+--input-param "{'KnightValueOp': {'default':225, 'min':200, 'max':400, 'step':1}, 'KnightValueEn': {'default':215, 'min':200, 'max':400, 'step':1}, 'RookValueOp': {'default':400, 'min':300, 'max':600, 'step':1}, 'RookValueEn': {'default':625, 'min':400, 'max':700, 'step':1}}"
 ```
 
