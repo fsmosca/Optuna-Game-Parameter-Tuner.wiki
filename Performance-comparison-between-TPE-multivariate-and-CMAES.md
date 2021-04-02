@@ -72,11 +72,41 @@ study best trial number: 88
 
 ### cmaes best parameters
 ```
-Optimization is in progress.
+study best param: {'KnightValueEn': 337, 'KnightValueOp': 329, 'RookValueEn': 508, 'RookValueOp': 496}
+study best value: 0.5511718750000001
+study best trial number: 7
 ```
 
 ## F. Game verification
-Round-robin results
+Total games to be played is 6000. This is the round-robin results so far, default as reference is set at rating 0.0.
 ```
+Summary:
+
+   # PLAYER             :  RATING  POINTS  PLAYED   (%)
+   1 cmaes              :    20.8    72.0     138    52
+   2 tpemultivariate    :    10.5    69.0     138    50
+   3 default            :     0.0    65.0     136    48
+```
+
+```
+Head to head statistics:
+
+1) cmaes           20.8 :    138 (+34,=76,-28),  52.2 %
+
+   vs.                    :  games (  +,  =,  -),   (%) :    Diff
+   tpemultivariate        :     70 ( 17, 39, 14),  52.1 :   +10.2
+   default                :     68 ( 17, 37, 14),  52.2 :   +20.8
+
+2) tpemultivariate 10.5 :    138 (+30,=78,-30),  50.0 %
+
+   vs.                    :  games (  +,  =,  -),   (%) :    Diff
+   cmaes                  :     70 ( 14, 39, 17),  47.9 :   -10.2
+   default                :     68 ( 16, 39, 13),  52.2 :   +10.5
+
+3) default          0.0 :    136 (+27,=76,-33),  47.8 %
+
+   vs.                    :  games (  +,  =,  -),   (%) :    Diff
+   cmaes                  :     68 ( 14, 37, 17),  47.8 :   -20.8
+   tpemultivariate        :     68 ( 13, 39, 16),  47.8 :   -10.5
 ```
 
