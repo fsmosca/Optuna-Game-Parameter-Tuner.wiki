@@ -83,30 +83,30 @@ Total games to be played is 6000. This is the round-robin results so far, defaul
 Summary:
 
    # PLAYER             :  RATING  POINTS  PLAYED   (%)
-   1 cmaes              :    20.8    72.0     138    52
-   2 tpemultivariate    :    10.5    69.0     138    50
-   3 default            :     0.0    65.0     136    48
+   1 cmaes              :     9.2   184.0     360    51
+   2 tpemultivariate    :     2.7   178.5     359    50
+   3 default            :     0.0   176.5     359    49
 ```
 
 ```
 Head to head statistics:
 
-1) cmaes           20.8 :    138 (+34,=76,-28),  52.2 %
+1) cmaes           9.2 :    360 (+89,=190,-81),  51.1 %
 
-   vs.                    :  games (  +,  =,  -),   (%) :    Diff
-   tpemultivariate        :     70 ( 17, 39, 14),  52.1 :   +10.2
-   default                :     68 ( 17, 37, 14),  52.2 :   +20.8
+   vs.                    :  games (  +,   =,  -),   (%) :    Diff
+   tpemultivariate        :    180 ( 46,  94, 40),  51.7 :    +6.5
+   default                :    180 ( 43,  96, 41),  50.6 :    +9.2
 
-2) tpemultivariate 10.5 :    138 (+30,=78,-30),  50.0 %
+2) tpemultivariate 2.7 :    359 (+81,=195,-83),  49.7 %
 
-   vs.                    :  games (  +,  =,  -),   (%) :    Diff
-   cmaes                  :     70 ( 14, 39, 17),  47.9 :   -10.2
-   default                :     68 ( 16, 39, 13),  52.2 :   +10.5
+   vs.                    :  games (  +,   =,  -),   (%) :    Diff
+   cmaes                  :    180 ( 40,  94, 46),  48.3 :    -6.5
+   default                :    179 ( 41, 101, 37),  51.1 :    +2.7
 
-3) default          0.0 :    136 (+27,=76,-33),  47.8 %
+3) default         0.0 :    359 (+78,=197,-84),  49.2 %
 
-   vs.                    :  games (  +,  =,  -),   (%) :    Diff
-   cmaes                  :     68 ( 14, 37, 17),  47.8 :   -20.8
-   tpemultivariate        :     68 ( 13, 39, 16),  47.8 :   -10.5
+   vs.                    :  games (  +,   =,  -),   (%) :    Diff
+   cmaes                  :    180 ( 41,  96, 43),  49.4 :    -9.2
+   tpemultivariate        :    179 ( 37, 101, 41),  48.9 :    -2.7
 ```
 
