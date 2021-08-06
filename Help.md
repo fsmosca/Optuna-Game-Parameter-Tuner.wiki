@@ -1,24 +1,38 @@
 ```c++
 python tuner.py -h
 
-usage: Optuna Game Parameter Tuner v0.29.1 [-h] --engine ENGINE [--trials TRIALS] [--concurrency CONCURRENCY]
-                                           [--games-per-trial GAMES_PER_TRIAL] [--study-name STUDY_NAME]
-                                           [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC]
-                                           [--depth DEPTH] [--nodes NODES] --opening-file OPENING_FILE
-                                           [--opening-format OPENING_FORMAT] [--variant VARIANT]
-                                           [--pgn-output PGN_OUTPUT] [--plot]
-                                           [--initial-best-value INITIAL_BEST_VALUE]
-                                           [--save-plots-every-trial SAVE_PLOTS_EVERY_TRIAL] [--fix-base-param]
-                                           [--match-manager MATCH_MANAGER] [--protocol PROTOCOL]
-                                           [--sampler [name= [option_name= ...]]]
-                                           [--threshold-pruner [result= [games= ...]]] --input-param INPUT_PARAM [-v]
-                                           [--common-param COMMON_PARAM]
+usage: Optuna Game Parameter Tuner v0.41.0 [-h] --engine ENGINE [--draw-movenumber DRAW_MOVENUMBER] [--draw-movecount DRAW_MOVECOUNT] [--draw-score DRAW_SCORE] [--resign-movecount RESIGN_MOVECOUNT] [--resign-score RESIGN_SCORE]
+                                           [--trials TRIALS] [--concurrency CONCURRENCY] [--games-per-trial GAMES_PER_TRIAL] [--study-name STUDY_NAME] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC] [--depth DEPTH]
+                                           [--nodes NODES] --opening-file OPENING_FILE [--opening-format OPENING_FORMAT] [--variant VARIANT] [--pgn-output PGN_OUTPUT] [--plot] [--initial-best-value INITIAL_BEST_VALUE]
+                                           [--save-plots-every-trial SAVE_PLOTS_EVERY_TRIAL] [--fix-base-param] [--match-manager MATCH_MANAGER] [--protocol PROTOCOL] [--sampler [name= [option_name= ...]]]
+                                           [--threshold-pruner [result= [games= ...]]] --input-param INPUT_PARAM [-v] [--common-param COMMON_PARAM]
 
 Optimize parameter values of a game agent using optuna framework.
 
 optional arguments:
   -h, --help            show this help message and exit
   --engine ENGINE       Engine filename or engine path and filename.
+  --draw-movenumber DRAW_MOVENUMBER
+                        Number of moves reached before applying the draw adjudication.
+                        If not specified then draw adjudication will be disabled.
+                        This should be used together with --draw-movecount and --draw-score. Example:
+                        --draw-movenumber 40 --draw-movecount 6 --draw-score 0.
+  --draw-movecount DRAW_MOVECOUNT
+                        Number of move count reached before applying the draw adjudication, default=6.
+                        This should be used together with --draw-movenumber and --draw-score. Example:
+                        --draw-movenumber 40 --draw-movecount 6 --draw-score 0.
+  --draw-score DRAW_SCORE
+                        Score is in cp, default=0.
+                        This should be used together with --draw-movenumber and --draw-movecount. Example:
+                        --draw-movenumber 40 --draw-movecount 6 --draw-score 0.
+  --resign-movecount RESIGN_MOVECOUNT
+                        Number of move counts before the game is adjudicated as a loss.
+                        This should be used together with --resign-score option. Example:
+                        --resign-movecount 10 --resign-score 700
+                        Will terminate the game when there are 10 successive -700 or worse score.
+  --resign-score RESIGN_SCORE
+                        Score is centipawn where the game is considered resignable.
+                        This should be used together with --resign-movecount option.
   --trials TRIALS       Trials to try, default=1000.
   --concurrency CONCURRENCY
                         Number of game matches to run concurrently, default=1.
@@ -32,16 +46,9 @@ optional arguments:
                         Base time in sec for time control, default=5.
   --inc-time-sec INC_TIME_SEC
                         Increment time in sec for time control, default=0.05.
-  --depth DEPTH         The maximum search depth that the engine is allowed, default=1000.
-                        Example:
-                        python tuner.py --depth 6 ...
-                        If depth is high say 24 and you want this depth
-                        to be always respected increase the base time control.
-                        tuner.py --depth 24 --base-time-sec 300 ...
-  --nodes NODES         The maximum search nodes that the engine is allowed.
-                        Example:
-                        python tuner.py --nodes 1000 ...
-                        Time and depth control will not be followed.
+  --depth DEPTH         The maximum depth that the engine is allowed to search.
+  --nodes NODES         The maximum nodes that the engine is allowed to search.
+                        This is only applicable to cutechess match manager.
   --opening-file OPENING_FILE
                         Start opening filename in pgn, fen or epd format.
                         If match manager is cutechess, you can use pgn, fen
@@ -66,11 +73,13 @@ optional arguments:
   --sampler [name= [option_name= ...]]
                         The sampler to be used in the study, default name=tpe.
                         name can be tpe or cmaes or skopt, examples:
-                        --sampler name=tpe ei_samples=50 ...
-                          default ei_samples=24
-                        --sampler name=tpe multivariate=true ...
-                          default multivariate is false.
-                        --sampler name=cmaes ...
+                        --sampler name=tpe ei_samples=50 multivariate=true group=true seed=100 constant_liar=true  ...
+                          default values: ei_samples=24, multivariate=false, group=false, seed=None, constant_liar=false
+                          TPE ref: https://optuna.readthedocs.io/en/stable/reference/generated/optuna.samplers.TPESampler.html
+                        --sampler name=cmaes sigma0=20 ...
+                          default sigma0 or initial std deviation is None. This tells cmaes that optimal parameter values
+                          lies within init_value +/- 3 * sigma0. By default this value is the parameter minimum_range/6.
+                          ref: https://optuna.readthedocs.io/en/stable/reference/generated/optuna.integration.PyCmaSampler.html
                         --sampler name=skopt acquisition_function=LCB ...
                           default acquisition_function=gp_hedge
                           Can be LCB or EI or PI or gp_hedge
@@ -84,6 +93,10 @@ optional arguments:
                           GP=Gaussian Process, RF=Random Forest, ET=Extra Tree, GBRT=Gradient Boosted Regressor Tree.
                           Example:
                           --sampler name=skopt base_estimator=GBRT acquisition_function=EI ...
+                          skopt has also a consider_pruned_trials parameter which is true by default. To not consider pruned trials use:
+                          --sampler name=skopt consider_pruned_trials=false ...
+                          consider_pruned_trials means that during sampling or finding the next best param values, the parameters
+                          that failed will be taken into account.
   --threshold-pruner [result= [games= ...]]
                         A trial pruner used to prune or stop unpromising trials.
                         Example:
@@ -111,5 +124,5 @@ optional arguments:
                         Example:
                         --common-param "{'RookOpenFile': 92, 'KnightOutpost': 300}"
 
-Optuna Game Parameter Tuner v0.29.0
+Optuna Game Parameter Tuner v0.41.0
 ```
