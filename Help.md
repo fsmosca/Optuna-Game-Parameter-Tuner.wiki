@@ -1,10 +1,10 @@
 ```c++
 python tuner.py -h
 
-usage: Optuna Game Parameter Tuner v1.0.0 [-h] --engine ENGINE [--draw-movenumber DRAW_MOVENUMBER] [--draw-movecount DRAW_MOVECOUNT] [--draw-score DRAW_SCORE] [--resign-movecount RESIGN_MOVECOUNT] [--resign-score RESIGN_SCORE]
+usage: Optuna Game Parameter Tuner v1.3.0 [-h] --engine ENGINE [--draw-movenumber DRAW_MOVENUMBER] [--draw-movecount DRAW_MOVECOUNT] [--draw-score DRAW_SCORE] [--resign-movecount RESIGN_MOVECOUNT] [--resign-score RESIGN_SCORE]
                                           [--trials TRIALS] [--concurrency CONCURRENCY] [--games-per-trial GAMES_PER_TRIAL] [--study-name STUDY_NAME] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC] [--depth DEPTH]
                                           [--nodes NODES] --opening-file OPENING_FILE [--opening-format OPENING_FORMAT] [--opening-posperfile OPENING_POSPERFILE] [--variant VARIANT] [--pgn-output PGN_OUTPUT] [--plot]
-                                          [--best-value-threshold BEST_VALUE_THRESHOLD] [--save-plots-every-trial SAVE_PLOTS_EVERY_TRIAL] [--fix-base-param] [--match-manager MATCH_MANAGER] [--protocol PROTOCOL]
+                                          [--best-value-threshold BEST_VALUE_THRESHOLD] [--save-plots-every-trial SAVE_PLOTS_EVERY_TRIAL] [--match-manager MATCH_MANAGER] [--protocol PROTOCOL]
                                           [--sampler [name= [option_name= ...]]] [--threshold-pruner [result= [games= ...]]] --input-param INPUT_PARAM [-v] [--common-param COMMON_PARAM]
 
 Optimize parameter values of a game agent using optuna framework.
@@ -72,16 +72,14 @@ optional arguments:
                         default=0.5.
   --save-plots-every-trial SAVE_PLOTS_EVERY_TRIAL
                         Save plots every n trials, default=10.
-  --fix-base-param      A flag to fix the parameter of base engine.
-                        It will use the init or default parameter values.
   --match-manager MATCH_MANAGER
                         The application that handles the engine match, default=cutechess.
   --protocol PROTOCOL   The protocol that the engine supports, can be uci or cecp, default=uci.
   --sampler [name= [option_name= ...]]
                         The sampler to be used in the study, default name=tpe.
                         name can be tpe or cmaes or skopt, examples:
-                        --sampler name=tpe ei_samples=50 multivariate=true group=true seed=100 constant_liar=true  ...
-                          default values: ei_samples=24, multivariate=false, group=false, seed=None, constant_liar=false
+                        --sampler name=tpe n_ei_candidates=50 multivariate=true group=true seed=100 constant_liar=true n_startup_trials=6 ...
+                          default values: n_ei_candidates=24, multivariate=false, group=false, seed=None, constant_liar=false, n_startup_trials=10
                           TPE ref: https://optuna.readthedocs.io/en/stable/reference/generated/optuna.samplers.TPESampler.html
                         --sampler name=cmaes sigma0=20 ...
                           default sigma0 or initial std deviation is None. This tells cmaes that optimal parameter values
@@ -131,6 +129,7 @@ optional arguments:
                         Example:
                         --common-param "{'RookOpenFile': 92, 'KnightOutpost': 300}"
 
-Optuna Game Parameter Tuner v1.0.0
+Optuna Game Parameter Tuner v1.3.0
+
 
 ```
