@@ -1,11 +1,11 @@
 ```c++
 python tuner.py -h
 
-usage: Optuna Game Parameter Tuner v1.3.0 [-h] --engine ENGINE [--draw-movenumber DRAW_MOVENUMBER] [--draw-movecount DRAW_MOVECOUNT] [--draw-score DRAW_SCORE] [--resign-movecount RESIGN_MOVECOUNT] [--resign-score RESIGN_SCORE]
+usage: Optuna Game Parameter Tuner v2.0.0 [-h] --engine ENGINE [--draw-movenumber DRAW_MOVENUMBER] [--draw-movecount DRAW_MOVECOUNT] [--draw-score DRAW_SCORE] [--resign-movecount RESIGN_MOVECOUNT] [--resign-score RESIGN_SCORE]
                                           [--trials TRIALS] [--concurrency CONCURRENCY] [--games-per-trial GAMES_PER_TRIAL] [--study-name STUDY_NAME] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC] [--depth DEPTH]
                                           [--nodes NODES] --opening-file OPENING_FILE [--opening-format OPENING_FORMAT] [--opening-posperfile OPENING_POSPERFILE] [--variant VARIANT] [--pgn-output PGN_OUTPUT] [--plot]
-                                          [--best-value-threshold BEST_VALUE_THRESHOLD] [--save-plots-every-trial SAVE_PLOTS_EVERY_TRIAL] [--match-manager MATCH_MANAGER] [--protocol PROTOCOL]
-                                          [--sampler [name= [option_name= ...]]] [--threshold-pruner [result= [games= ...]]] --input-param INPUT_PARAM [-v] [--common-param COMMON_PARAM]
+                                          [--save-plots-every-trial SAVE_PLOTS_EVERY_TRIAL] [--match-manager MATCH_MANAGER] [--protocol PROTOCOL] [--sampler [name= [option_name= ...]]] [--threshold-pruner [result= [games= ...]]]
+                                          --input-param INPUT_PARAM [-v] [--common-param COMMON_PARAM]
 
 Optimize parameter values of a game agent using optuna framework.
 
@@ -63,13 +63,6 @@ optional arguments:
   --pgn-output PGN_OUTPUT
                         Output pgn filename, default=optuna_games.pgn.
   --plot                A flag to output plots in png.
-  --best-value-threshold BEST_VALUE_THRESHOLD
-                        If trial objective value does not exceeed this threshold then
-                        the param to be used by base engine is the init param otherwise
-                        use the best param whose objective value exceeds the threshold
-                        for the base engine.
-                        This is only applicable when --fix-base-param is not activated.
-                        default=0.5.
   --save-plots-every-trial SAVE_PLOTS_EVERY_TRIAL
                         Save plots every n trials, default=10.
   --match-manager MATCH_MANAGER
@@ -81,13 +74,14 @@ optional arguments:
                         --sampler name=tpe n_ei_candidates=50 multivariate=true group=true seed=100 constant_liar=true n_startup_trials=6 ...
                           default values: n_ei_candidates=24, multivariate=false, group=false, seed=None, constant_liar=false, n_startup_trials=10
                           TPE ref: https://optuna.readthedocs.io/en/stable/reference/generated/optuna.samplers.TPESampler.html
-                        --sampler name=cmaes sigma0=20 ...
-                          default sigma0 or initial std deviation is None. This tells cmaes that optimal parameter values
+                        --sampler name=cmaes sigma0=20 n_startup_trials=6 ...
+                          default values: sigma0 or initial std deviation is None, n_startup_trials=1.
+                          This tells cmaes that optimal parameter values
                           lies within init_value +/- 3 * sigma0. By default this value is the parameter minimum_range/6.
                           ref: https://optuna.readthedocs.io/en/stable/reference/generated/optuna.integration.PyCmaSampler.html
-                        --sampler name=skopt acquisition_function=LCB random_state=100 acq_optimizer=lbfgs ...
-                          default acquisition_function=gp_hedge, default random_state is None, default acq_optimizer is auto, can be sampling and lbfgs
-                          Can be LCB or EI or PI or gp_hedge
+                        --sampler name=skopt acquisition_function=LCB random_state=100 acq_optimizer=lbfgs n_startup_trials=6 ...
+                          default values: acquisition_function=gp_hedge, random_state is None, acq_optimizer=auto, can be sampling and lbfgs, n_startup_trials=1
+                          acquisition_function can be LCB or EI or PI or gp_hedge
                           Example to explore, with LCB and kappa, high kappa would explore, low would exploit:
                           --sampler name=skopt acquisition_function=LCB kappa=10000
                           Example to exploit, with EI or PI and xi, high xi would explore, low would exploit:
@@ -129,7 +123,6 @@ optional arguments:
                         Example:
                         --common-param "{'RookOpenFile': 92, 'KnightOutpost': 300}"
 
-Optuna Game Parameter Tuner v1.3.0
-
+Optuna Game Parameter Tuner v2.0.0
 
 ```
